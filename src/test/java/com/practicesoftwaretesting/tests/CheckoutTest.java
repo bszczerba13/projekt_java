@@ -13,6 +13,7 @@ import org.testng.annotations.Test;
 import static com.practicesoftwaretesting.utils.Constants.CREDIT_CARD;
 import static com.practicesoftwaretesting.utils.Constants.PAYMENT_SUCCESS_MESSAGE;
 import static com.practicesoftwaretesting.utils.Constants.ORDER_CONFIRMATION_MESSAGE;
+import static com.practicesoftwaretesting.utils.Constants.EMPTY_INVOICE_NUMBER_MESSAGE;
 
 @Epic("Checkout")
 @Feature("Guest checkout")
@@ -69,5 +70,7 @@ public class CheckoutTest extends BaseTest {
         checkoutPage.clickConfirmButton();
         String orderConfirmationMessage = checkoutPage.getOrderConfirmationMessage().toLowerCase();
         Assert.assertTrue(orderConfirmationMessage.contains(ORDER_CONFIRMATION_MESSAGE));
+        String invoiceNumber = checkoutPage.getInvoiceNumber();
+        Assert.assertFalse(invoiceNumber.isEmpty(), EMPTY_INVOICE_NUMBER_MESSAGE);
     }
 }

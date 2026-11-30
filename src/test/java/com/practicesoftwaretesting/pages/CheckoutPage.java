@@ -72,6 +72,9 @@ public class CheckoutPage extends BasePage{
     @FindBy (id = "order-confirmation")
     private WebElement orderConfirmationMessage;
 
+    @FindBy (css = "#order-confirmation span")
+    private WebElement invoiceNumber;
+
     public CheckoutPage(WebDriver driver) {
         super(driver);
         verifyPage();
@@ -166,6 +169,10 @@ public class CheckoutPage extends BasePage{
 
     public String getOrderConfirmationMessage(){
         return getText(orderConfirmationMessage);
+    }
+
+    public String getInvoiceNumber(){
+        return getText(invoiceNumber).trim();
     }
 
     public String getOrderStreet(){

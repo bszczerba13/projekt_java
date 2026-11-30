@@ -20,6 +20,9 @@ public final class Constants {
     public static final String INVALID_LOGIN_MESSAGE = "Invalid email or password";
     public static final String MISSING_EMAIL_MESSAGE = "Email is required";
 
+    // Assertion messages
+    public static final String EMPTY_INVOICE_NUMBER_MESSAGE = "Invoice number should not be empty";
+
     // User roles
     public static final String ADMIN_ROLE = "admin";
     public static final String USER_ROLE = "user";
