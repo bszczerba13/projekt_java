@@ -3,6 +3,7 @@ package com.practicesoftwaretesting.tests;
 import com.practicesoftwaretesting.base.BaseTest;
 import com.practicesoftwaretesting.data.DataGenerator;
 import com.practicesoftwaretesting.data.RegistrationData;
+import com.practicesoftwaretesting.pages.AccountPage;
 import com.practicesoftwaretesting.pages.LoginPage;
 import com.practicesoftwaretesting.pages.RegistrationPage;
 import io.qameta.allure.*;
@@ -11,6 +12,7 @@ import org.testng.Assert;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 import static com.practicesoftwaretesting.utils.Constants.MISSING_EMAIL_MESSAGE;
+import static com.practicesoftwaretesting.utils.Constants.USER_PAGE_TITLE;
 
 @Epic("Authentication")
 @Feature("Registration")
@@ -28,7 +30,7 @@ public class RegistrationTest extends BaseTest {
 
     @Test
     @Severity(SeverityLevel.CRITICAL)
-    @Description("Verify user can register new account")
+    @Description("Verify user can register a new account and log in with it")
     public void registrationTest(){
         registrationPage.enterFirstName(data.firstName);
         registrationPage.enterLastName(data.lastName);
@@ -55,6 +57,11 @@ public class RegistrationTest extends BaseTest {
         }
         registrationPage.clickRegisterButton();
         Assert.assertTrue(loginPage.isPageTitleVisible());
+        loginPage.enterEmail(data.email);
+        loginPage.enterPassword(data.password);
+        loginPage.clickLoginButton();
+        AccountPage accountPage = new AccountPage(driver);
+        Assert.assertEquals(accountPage.getPageTitle(), USER_PAGE_TITLE);
     }
 
     @Test
