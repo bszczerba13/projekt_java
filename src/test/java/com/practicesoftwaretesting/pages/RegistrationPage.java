@@ -121,7 +121,7 @@ public class RegistrationPage extends BasePage{
         enterText(email, userEmail);
     }
 
-    @Step("Enter password: {userPassword}")
+    @Step("Enter password")
     public void enterPassword(String userPassword){
         enterText(password, userPassword);
     }
