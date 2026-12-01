@@ -63,7 +63,9 @@ public class CartPage extends BasePage{
     @Step("Change product quantity to: {quantity}")
     public void changeProductQuantity(int quantity){
         WebElement quantityInput = waitForClickable(productQuantity);
-        quantityInput.sendKeys(Keys.chord(Keys.CONTROL, "a"), String.valueOf(quantity), Keys.TAB);
+        quantityInput.sendKeys(Keys.chord(Keys.CONTROL, "a"));
+        quantityInput.sendKeys(String.valueOf(quantity));
+        quantityInput.sendKeys(Keys.TAB);
         By quantityUpdatedMessage = By.xpath("//*[contains(@class, 'toast-message') and normalize-space()='"
                 + PRODUCT_QUANTITY_UPDATED_MESSAGE + "']");
         wait.until(ExpectedConditions.visibilityOfElementLocated(quantityUpdatedMessage));
