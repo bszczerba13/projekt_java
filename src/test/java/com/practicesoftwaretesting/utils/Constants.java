@@ -19,9 +19,13 @@ public final class Constants {
     public static final String ORDER_CONFIRMATION_MESSAGE = "your invoice number";
     public static final String INVALID_LOGIN_MESSAGE = "Invalid email or password";
     public static final String MISSING_EMAIL_MESSAGE = "Email is required";
+    public static final String PRODUCT_QUANTITY_UPDATED_MESSAGE = "Product quantity updated.";
 
     // Assertion messages
     public static final String EMPTY_INVOICE_NUMBER_MESSAGE = "Invoice number should not be empty";
+
+    // Test data availability messages
+    public static final String NO_NON_ECO_PRODUCT_MESSAGE = "No available product without an eco badge found on the current catalog page";
 
     // User roles
     public static final String ADMIN_ROLE = "admin";

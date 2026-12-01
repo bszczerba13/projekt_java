@@ -32,6 +32,8 @@ public class HomePage extends BasePage{
 
     private By outOfStockProduct = By.cssSelector("[data-test='out-of-stock']");
 
+    private By ecoBadge = By.cssSelector("[data-test='eco-badge']");
+
     private By sortingCompleted = By.cssSelector("[data-test='sorting_completed']");
 
     private final By productCardsLocator =
@@ -98,6 +100,25 @@ public class HomePage extends BasePage{
             }
         }
         throw new RuntimeException("No available products found");
+    }
+
+    /**
+     * Opens the first available product without an eco badge on the current page.
+     *
+     * @return ProductPage, or null when no matching product is listed
+     */
+    @Step("Open first available product without an eco badge")
+    public ProductPage openFirstAvailableProductWithoutEcoBadge() {
+        waitForVisibility(productCards);
+        for (WebElement product : productCards) {
+            List<WebElement> outOfStock = product.findElements(outOfStockProduct);
+            List<WebElement> ecoBadges = product.findElements(ecoBadge);
+            if (outOfStock.isEmpty() && ecoBadges.isEmpty()) {
+                click(product);
+                return new ProductPage(driver);
+            }
+        }
+        return null;
     }
 
     protected void verifyPage(){

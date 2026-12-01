@@ -1,9 +1,13 @@
 package com.practicesoftwaretesting.pages;
 
 import io.qameta.allure.Step;
+import org.openqa.selenium.By;
+import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import static com.practicesoftwaretesting.utils.Constants.PRODUCT_QUANTITY_UPDATED_MESSAGE;
 
 public class CartPage extends BasePage{
 
@@ -12,6 +16,15 @@ public class CartPage extends BasePage{
 
     @FindBy (css = "[data-test='cart-total']")
     private WebElement cartTotalPrice;
+
+    @FindBy (css = "[data-test='product-quantity']")
+    private WebElement productQuantity;
+
+    @FindBy (css = "[data-test='product-price']")
+    private WebElement productPrice;
+
+    @FindBy (css = "[data-test='line-price']")
+    private WebElement linePrice;
 
     @FindBy (css = "a.btn-danger")
     private WebElement removeProductButton;
@@ -33,6 +46,33 @@ public class CartPage extends BasePage{
 
     public Double getCartTotalPrice(){
         return Double.parseDouble(getText(cartTotalPrice).replace("$", "").trim());
+    }
+
+    public Integer getProductQuantity(){
+        return Integer.parseInt(getValue(productQuantity));
+    }
+
+    public Double getProductPrice(){
+        return Double.parseDouble(getText(productPrice).replace("$", "").trim());
+    }
+
+    public Double getLinePrice(){
+        return Double.parseDouble(getText(linePrice).replace("$", "").trim());
+    }
+
+    @Step("Change product quantity to: {quantity}")
+    public void changeProductQuantity(int quantity){
+        WebElement quantityInput = waitForClickable(productQuantity);
+        quantityInput.sendKeys(Keys.chord(Keys.CONTROL, "a"), String.valueOf(quantity), Keys.TAB);
+        By quantityUpdatedMessage = By.xpath("//*[contains(@class, 'toast-message') and normalize-space()='"
+                + PRODUCT_QUANTITY_UPDATED_MESSAGE + "']");
+        wait.until(ExpectedConditions.visibilityOfElementLocated(quantityUpdatedMessage));
+    }
+
+    @Step("Refresh shopping cart")
+    public void refresh(){
+        driver.navigate().refresh();
+        verifyPage();
     }
 
     @Step("Remove product from shopping cart")
