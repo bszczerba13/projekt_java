@@ -42,4 +42,8 @@ public final class Constants {
 
     public static final String SORT_PRICE_ASC = "price,asc";
     public static final String SORT_PRICE_DESC = "price,desc";
+    public static final String SORT_NAME_ASC = "name,asc";
+    public static final String SORT_NAME_DESC = "name,desc";
+    public static final String DISTINCT_PRODUCT_NAMES_REQUIRED_MESSAGE = "Expected at least two distinct product names";
+    public static final String PRODUCT_NAME_SORT_ORDER_MESSAGE = "Product names are not in the expected order for ";
 }
