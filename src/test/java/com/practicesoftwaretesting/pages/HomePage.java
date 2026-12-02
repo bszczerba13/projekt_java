@@ -5,8 +5,6 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
-import static com.practicesoftwaretesting.utils.Constants.SORT_PRICE_ASC;
-import static com.practicesoftwaretesting.utils.Constants.SORT_PRICE_DESC;
 import com.practicesoftwaretesting.pages.components.FilterComponent;
 import com.practicesoftwaretesting.pages.components.HeaderComponent;
 
@@ -68,14 +66,6 @@ public class HomePage extends BasePage{
     public void sortBy(String option){
         selectByValue(sortList, option);
         waitForPresence(sortingCompleted);
-    }
-
-    public void sortPriceLowToHigh(){
-        sortBy(SORT_PRICE_ASC);
-    }
-
-    public void sortPriceHighToLow(){
-        sortBy(SORT_PRICE_DESC);
     }
 
     public List<String> getProductTitles(){
