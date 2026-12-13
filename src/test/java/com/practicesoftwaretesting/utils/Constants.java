@@ -44,6 +44,9 @@ public final class Constants {
     public static final String SORT_PRICE_DESC = "price,desc";
     public static final String SORT_NAME_ASC = "name,asc";
     public static final String SORT_NAME_DESC = "name,desc";
+    public static final String SEARCH_PRODUCT_QUERY = "Combination Pliers";
+    public static final String SEARCH_WITHOUT_MATCHES_QUERY = "zzqnoresulttoolshop";
+    public static final String NO_SEARCH_RESULTS_MESSAGE = "There are no products found.";
     public static final String DISTINCT_PRODUCT_NAMES_REQUIRED_MESSAGE = "Expected at least two distinct product names";
     public static final String PRODUCT_NAME_SORT_ORDER_MESSAGE = "Product names are not in the expected order for ";
 }

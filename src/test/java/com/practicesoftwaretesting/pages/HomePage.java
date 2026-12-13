@@ -22,6 +22,15 @@ public class HomePage extends BasePage{
     @FindBy (css = "[data-test='sort']")
     private WebElement sortList;
 
+    @FindBy (css = "[data-test='search-query']")
+    private WebElement searchQuery;
+
+    @FindBy (css = "[data-test='search-submit']")
+    private WebElement searchSubmit;
+
+    @FindBy (css = "[data-test='no-results']")
+    private WebElement noSearchResults;
+
     @FindBy (css = "[data-test='product-name']")
     private List<WebElement> productTitle;
 
@@ -33,6 +42,7 @@ public class HomePage extends BasePage{
     private By ecoBadge = By.cssSelector("[data-test='eco-badge']");
 
     private By sortingCompleted = By.cssSelector("[data-test='sorting_completed']");
+    private final By searchCompleted = By.cssSelector("[data-test='search_completed']");
 
     private final By productCardsLocator =
             By.cssSelector("a[data-test^='product-']");
@@ -71,6 +81,21 @@ public class HomePage extends BasePage{
     public List<String> getProductTitles(){
         List<String> elements = getTexts(productTitle);
         return elements.stream().map(String::toLowerCase).toList();
+    }
+
+    @Step("Search for products: {query}")
+    public void searchForProducts(String query){
+        enterText(searchQuery, query);
+        click(searchSubmit);
+        waitForPresence(searchCompleted);
+    }
+
+    public String getNoSearchResultsMessage(){
+        return getText(noSearchResults);
+    }
+
+    public int getProductCardCount(){
+        return productCards.size();
     }
 
     /**
