@@ -1,5 +1,8 @@
 package com.practicesoftwaretesting.utils;
 
+import java.util.List;
+import java.util.Locale;
+
 /**
  * Utility class containing project constants.
  */
@@ -49,4 +52,18 @@ public final class Constants {
     public static final String NO_SEARCH_RESULTS_MESSAGE = "There are no products found.";
     public static final String DISTINCT_PRODUCT_NAMES_REQUIRED_MESSAGE = "Expected at least two distinct product names";
     public static final String PRODUCT_NAME_SORT_ORDER_MESSAGE = "Product names are not in the expected order for ";
+
+    // Product filtering
+    public static final String PLIERS_CATEGORY = "Pliers";
+    public static final String WRENCH_CATEGORY = "Wrench";
+    public static final String FORGEFLEX_BRAND = "ForgeFlex Tools";
+    public static final String MIGHTYCRAFT_BRAND = "MightyCraft Hardware";
+    public static final List<String> FORGEFLEX_PLIERS = List.of(
+            SEARCH_PRODUCT_QUERY.toLowerCase(Locale.ROOT), "pliers");
+    public static final List<String> MIGHTYCRAFT_PLIERS = List.of(
+            "bolt cutters", "long nose pliers", "slip joint pliers");
+    public static final String FILTERED_PRODUCTS_MESSAGE = "Unexpected products after filtering by brand: ";
+    public static final String RESTORED_PRODUCTS_MESSAGE = "Removing the brand should restore all category products";
+    public static final String CATEGORY_SELECTED_MESSAGE = "The category should remain selected";
+    public static final String BRAND_DESELECTED_MESSAGE = "The brand should be deselected";
 }

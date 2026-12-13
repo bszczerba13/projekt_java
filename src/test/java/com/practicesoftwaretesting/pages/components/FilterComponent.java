@@ -28,4 +28,34 @@ public class FilterComponent extends BasePage {
         click(locator);
         waitForPresence(filteringCompleted);
     }
+
+    private WebElement getBrandCheckbox(String brand){
+        By locator = By.xpath("//label[normalize-space(.)='" + brand + "']//input[@name='brand_id']");
+        return driver.findElement(locator);
+    }
+
+    @Step("Select brand: {brand}")
+    public void selectBrand(String brand){
+        WebElement checkbox = getBrandCheckbox(brand);
+        if (!checkbox.isSelected()){
+            click(checkbox);
+        }
+    }
+
+    @Step("Deselect brand: {brand}")
+    public void deselectBrand(String brand){
+        WebElement checkbox = getBrandCheckbox(brand);
+        if (checkbox.isSelected()){
+            click(checkbox);
+        }
+    }
+
+    public boolean isBrandSelected(String brand){
+        return getBrandCheckbox(brand).isSelected();
+    }
+
+    public boolean isCategorySelected(String category){
+        By locator = By.xpath("//label[normalize-space(.)='" + category + "']//input[@name='category_id']");
+        return driver.findElement(locator).isSelected();
+    }
 }
