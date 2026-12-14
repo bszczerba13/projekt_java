@@ -9,6 +9,7 @@
             <class name="com.practicesoftwaretesting.tests.SortingTest"/>
             <class name="com.practicesoftwaretesting.tests.LoginTest"/>
             <class name="com.practicesoftwaretesting.tests.FilteringTest"/>
+            <class name="com.practicesoftwaretesting.tests.SearchTest"/>
             <class name="com.practicesoftwaretesting.tests.RegistrationTest"/>
             <class name="com.practicesoftwaretesting.tests.CartTest"/>
             <class name="com.practicesoftwaretesting.tests.CheckoutTest"/>
