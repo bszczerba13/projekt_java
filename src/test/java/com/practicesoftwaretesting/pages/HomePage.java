@@ -95,6 +95,10 @@ public class HomePage extends BasePage{
         return getText(noSearchResults);
     }
 
+    public void waitForNoResultsMessageToDisappear(){
+        waitForInvisibility(noSearchResults);
+    }
+
     public int getProductCardCount(){
         return productCards.size();
     }

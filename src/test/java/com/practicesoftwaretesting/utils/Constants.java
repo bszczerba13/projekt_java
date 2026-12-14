@@ -66,4 +66,17 @@ public final class Constants {
     public static final String RESTORED_PRODUCTS_MESSAGE = "Removing the brand should restore all category products";
     public static final String CATEGORY_SELECTED_MESSAGE = "The category should remain selected";
     public static final String BRAND_DESELECTED_MESSAGE = "The brand should be deselected";
+
+    // Price range
+    public static final int PRICE_SLIDER_PAGE_STEP = 20;
+    public static final int EMPTY_RANGE_MIN = 141;
+    public static final int EMPTY_RANGE_MAX = 160;
+    public static final int EXPANDED_RANGE_MAX = 200;
+    public static final List<Double> PRICES_61_TO_80 = List.of(61.16, 66.54, 73.59);
+    public static final List<Double> PRICES_61_TO_81 = List.of(61.16, 66.54, 73.59, 80.19);
+    public static final List<Double> PRICES_62_TO_81 = List.of(66.54, 73.59, 80.19);
+    public static final List<Double> EXPANDED_RANGE_PRICES = List.of(172.52, 178.20);
+    public static final String FILTERED_PRICES_MESSAGE = "Unexpected prices for the selected range";
+    public static final String MINIMUM_PRICE_MESSAGE = "Unexpected lower price limit";
+    public static final String MAXIMUM_PRICE_MESSAGE = "Unexpected upper price limit";
 }
