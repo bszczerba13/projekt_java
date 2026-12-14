@@ -1,5 +1,5 @@
 x-laravel-common: &laravel-common
-  image: testsmith/practice-software-testing-${SPRINT}-api
+  image: testsmith/practice-software-testing-${SPRINT}-api:2.5
 
   environment:
     PHP_OPCACHE_VALIDATE_TIMESTAMPS: 1
@@ -61,7 +61,7 @@ services:
     restart: unless-stopped
 
   angular-ui:
-    image: testsmith/practice-software-testing-${SPRINT}-ui
+    image: testsmith/practice-software-testing-${SPRINT}-ui:2.5
     container_name: toolshop-ui
 
     ports:
