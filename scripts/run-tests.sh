@@ -118,7 +118,7 @@ echo
 
 START_TIME=$(date +%s)
 
-mvn clean test --batch-mode --no-transfer-progress "$@" \
+mvn clean test --batch-mode --no-transfer-progress -Denvironment=docker "$@" \
     >"$MAVEN_LOG" 2>&1
 
 EXIT_CODE=$?
