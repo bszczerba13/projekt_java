@@ -74,7 +74,7 @@ try {
 
     $startTime = Get-Date
 
-    mvn clean test --batch-mode --no-transfer-progress @MavenArgs *> $mavenLog
+    mvn clean test --batch-mode --no-transfer-progress -Denvironment=docker @MavenArgs *> $mavenLog
 
     $exitCode = $LASTEXITCODE
 

@@ -107,7 +107,8 @@ Chrome is used as the default browser. Firefox and Edge can be selected when nee
 
 ### 1. Local execution
 
-Run the tests locally with Maven:
+By default, Maven runs the tests in a local browser against the public site at [practicesoftwaretesting.com](https://practicesoftwaretesting.com/).
+Other users can change product availability and prices on this shared site.
 
     mvn clean test
 
@@ -138,13 +139,18 @@ Docker Desktop / Docker Engine must be running before starting the Docker enviro
 
 #### Run tests
 
-Chrome is used by default. Firefox and Edge can be selected with the `browser` Maven property.
+Start the application, its database and the Selenium containers:
+
+    docker compose -f docker/docker-compose.yml up -d --wait
+
+Use `-Denvironment=docker` to run a browser in Docker against the Toolshop instance at `http://angular-ui:4200` on the Docker network.
+Starting the containers alone does not change Maven's default environment.
 
 | Browser | Command |
 |---|---|
-| Chrome | `docker compose -f docker/docker-compose.yml up -d`<br>`mvn clean test` |
-| Firefox | `docker compose -f docker/docker-compose.yml up -d`<br>`mvn clean test -Dbrowser=firefox` |
-| Edge | `docker compose -f docker/docker-compose.yml up -d`<br>`mvn clean test -Dbrowser=edge` |
+| Chrome | `mvn clean test -Denvironment=docker` |
+| Firefox | `mvn clean test -Denvironment=docker -Dbrowser=firefox` |
+| Edge | `mvn clean test -Denvironment=docker -Dbrowser=edge` |
 
 After the execution completes, stop and remove all containers:
 
@@ -154,7 +160,8 @@ After the execution completes, stop and remove all containers:
 
 ### 3. Helper scripts (Recommended)
 
-The helper scripts provide the easiest way to run the complete Docker test workflow.
+Both scripts pass `-Denvironment=docker` to Maven by default.
+For repeatable results, start with a fresh Docker database using either script.
 
 They automatically:
 
