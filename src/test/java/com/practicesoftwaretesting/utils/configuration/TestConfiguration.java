@@ -34,9 +34,12 @@ public final class TestConfiguration {
      * @return true if headless mode is enabled
      */
     public static boolean isHeadless() {
-        return Boolean.parseBoolean(
-                System.getProperty("headless", "false")
-        );
+        Environment environment = getEnvironment();
+        String defaultHeadless = "false";
+        if (environment == Environment.DOCKER || environment == Environment.CI) {
+            defaultHeadless = "true";
+        }
+        return Boolean.parseBoolean(System.getProperty("headless", defaultHeadless));
     }
 
     /**
