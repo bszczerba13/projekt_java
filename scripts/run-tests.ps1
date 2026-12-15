@@ -10,16 +10,38 @@ $logsDir = Join-Path $projectRoot "logs"
 $mavenLog = Join-Path $logsDir "test-run.log"
 $dockerUpLog = Join-Path $logsDir "docker-up.log"
 $dockerDownLog = Join-Path $logsDir "docker-down.log"
+$containerLog = Join-Path $logsDir "docker-containers.log"
 
 New-Item -ItemType Directory -Path $logsDir -Force | Out-Null
 
-foreach ($file in @($mavenLog, $dockerUpLog, $dockerDownLog)) {
+foreach ($file in @($mavenLog, $dockerUpLog, $dockerDownLog, $containerLog)) {
     if (Test-Path $file) {
         Remove-Item $file
     }
 }
 
 Set-Location $projectRoot
+
+function Save-FailedRun {
+    $runId = (Get-Date -Format "yyyy-MM-dd_HH-mm-ss") + "-$PID"
+    $archive = Join-Path $logsDir "failed-runs/$runId"
+    New-Item -ItemType Directory -Path $archive -ErrorAction Stop | Out-Null
+    foreach ($file in @($dockerUpLog, $containerLog, $mavenLog, $dockerDownLog)) {
+        if (Test-Path $file) {
+            Copy-Item $file $archive -ErrorAction Stop
+        }
+    }
+
+    # Maven can fail before clean removes reports from the previous run.
+    if ($dockerStarted) {
+        foreach ($report in @("allure-results", "target/surefire-reports")) {
+            if ((Test-Path $report) -and (Get-Item $report).LastWriteTime -ge $startTime) {
+                Copy-Item $report $archive -Recurse -ErrorAction Stop
+            }
+        }
+    }
+    Write-Host "Failure logs: $archive"
+}
 
 Write-Host "========================================"
 Write-Host "Practice Software Testing"
@@ -29,13 +51,14 @@ Write-Host
 
 $exitCode = 0
 $dockerStarted = $false
+$composeAttempted = $false
 
 try {
 
     Write-Host "Checking Docker..."
     Write-Host
 
-    docker info *> $null
+    docker info > $null 2> $dockerUpLog
 
     if ($LASTEXITCODE -ne 0) {
         Write-Host "Docker is not running."
@@ -43,7 +66,7 @@ try {
         Write-Host
 
         $exitCode = 1
-        return
+        exit $exitCode
     }
 
     Write-Host "Docker is running."
@@ -52,6 +75,7 @@ try {
     Write-Host "[1/3] Starting Docker environment..."
     Write-Host
 
+    $composeAttempted = $true
     docker compose -f $composeFile up -d --wait *> $dockerUpLog
 
     if ($LASTEXITCODE -ne 0) {
@@ -61,7 +85,7 @@ try {
         Write-Host "logs/docker-up.log"
 
         $exitCode = $LASTEXITCODE
-        return
+        exit $exitCode
     }
 
     $dockerStarted = $true
@@ -94,7 +118,21 @@ try {
     Write-Host
 
 }
+catch {
+    $exitCode = 1
+    Write-Warning $_.Exception.Message
+    if ($dockerStarted) {
+        Add-Content $mavenLog $_.Exception.Message
+    } else {
+        Add-Content $dockerUpLog $_.Exception.Message
+    }
+}
 finally {
+
+    # Capture before down in case stopping the containers is the only failure.
+    if ($composeAttempted) {
+        docker compose -f $composeFile logs --no-color *> $containerLog
+    }
 
     if ($dockerStarted) {
 
@@ -103,17 +141,28 @@ finally {
 
         docker compose -f $composeFile down --remove-orphans *> $dockerDownLog
 
-        Write-Host "Docker environment stopped."
+        if ($LASTEXITCODE -ne 0) {
+            if ($exitCode -eq 0) { $exitCode = $LASTEXITCODE }
+            Write-Warning "Failed to stop Docker environment."
+        } else {
+            Write-Host "Docker environment stopped."
+        }
         Write-Host
     }
 
     Write-Host "========================================"
 
     if ($exitCode -eq 0) {
+        if (Test-Path $containerLog) { Remove-Item -LiteralPath $containerLog }
         Write-Host "Finished successfully."
     }
     else {
         Write-Host "Finished with errors."
+        try {
+            Save-FailedRun
+        } catch {
+            Write-Warning "Could not archive failure logs: $($_.Exception.Message)"
+        }
     }
 
     if ($dockerStarted -and (Get-Command allure -ErrorAction SilentlyContinue)) {
