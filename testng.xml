@@ -1,18 +1,12 @@
 <!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
 
-<suite name="Practice Suite">
+<suite name="Practice Suite" parallel="none">
     <listeners>
         <listener class-name="com.practicesoftwaretesting.utils.retry.RetryAnnotationTransformer"/>
     </listeners>
     <test name="Automation Tests">
-        <classes>
-            <class name="com.practicesoftwaretesting.tests.SortingTest"/>
-            <class name="com.practicesoftwaretesting.tests.LoginTest"/>
-            <class name="com.practicesoftwaretesting.tests.FilteringTest"/>
-            <class name="com.practicesoftwaretesting.tests.SearchTest"/>
-            <class name="com.practicesoftwaretesting.tests.RegistrationTest"/>
-            <class name="com.practicesoftwaretesting.tests.CartTest"/>
-            <class name="com.practicesoftwaretesting.tests.CheckoutTest"/>
-        </classes>
+        <packages>
+            <package name="com.practicesoftwaretesting.tests"/>
+        </packages>
     </test>
 </suite>
