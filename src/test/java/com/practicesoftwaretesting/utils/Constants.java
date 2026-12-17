@@ -41,6 +41,18 @@ public final class Constants {
     // Payment methods
     public static final String CREDIT_CARD = "credit-card";
 
+    // Pagination
+    public static final int PRODUCTS_PER_PAGE = 9;
+    public static final String ACTIVE_PAGE_MESSAGE = "Unexpected active page number";
+    public static final String NEXT_PAGE_ENABLED_MESSAGE = "Next page button should be enabled";
+    public static final String PREVIOUS_PAGE_ENABLED_MESSAGE = "Previous page button should be enabled";
+    public static final String PREVIOUS_PAGE_DISABLED_MESSAGE = "Previous page button should be disabled";
+    public static final String PRODUCT_COUNT_MESSAGE = "Unexpected number of products on page ";
+    public static final String REPEATED_PRODUCT_MESSAGE =
+            "Product from the first page also appears on the second page: ";
+    public static final String RESTORED_FIRST_PAGE_PRODUCTS_MESSAGE =
+            "Returning to the first page should restore the original products in the same order";
+
     // Sorting
 
     public static final String SORT_PRICE_ASC = "price,asc";

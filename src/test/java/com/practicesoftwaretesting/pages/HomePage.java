@@ -38,6 +38,21 @@ public class HomePage extends BasePage{
     @FindBy (css = "a[data-test^='product-']")
     private List<WebElement> productCards;
 
+    @FindBy(css = "[data-test='pagination-next']")
+    private WebElement nextPageButton;
+
+    @FindBy(css = "[data-test='pagination-prev']")
+    private WebElement previousPageButton;
+
+    @FindBy(css = ".pagination .page-item.active a")
+    private WebElement activePage;
+
+    @FindBy(xpath = "//a[@data-test='pagination-next']/parent::li")
+    private WebElement nextPageItem;
+
+    @FindBy(xpath = "//a[@data-test='pagination-prev']/parent::li")
+    private WebElement previousPageItem;
+
     private By outOfStockProduct = By.cssSelector("[data-test='out-of-stock']");
 
     private By ecoBadge = By.cssSelector("[data-test='eco-badge']");
@@ -105,6 +120,46 @@ public class HomePage extends BasePage{
 
     public void waitForProductCardCount(int expectedCount){
         wait.until(ExpectedConditions.numberOfElementsToBe(productCardsLocator, expectedCount));
+    }
+
+    public int getActivePageNumber() {
+        return Integer.parseInt(getText(activePage));
+    }
+
+    public boolean isNextPageEnabled() {
+        return !nextPageItem.getDomAttribute("class").contains("disabled");
+    }
+
+    public boolean isPreviousPageEnabled() {
+        return !previousPageItem.getDomAttribute("class").contains("disabled");
+    }
+
+    public List<String> getProductLinks() {
+        List<String> productLinks = new ArrayList<>();
+        for (WebElement product : productCards) {
+            productLinks.add(product.getAttribute("href"));
+        }
+        return productLinks;
+    }
+
+    @Step("Go to the next page")
+    public void goToNextPage() {
+        changePage(nextPageButton, getActivePageNumber() + 1);
+    }
+
+    @Step("Go to the previous page")
+    public void goToPreviousPage() {
+        changePage(previousPageButton, getActivePageNumber() - 1);
+    }
+
+    private void changePage(WebElement button, int expectedPage) {
+        String firstProductLink = productCards.get(0).getAttribute("href");
+        click(button);
+
+        wait.until(ExpectedConditions.domPropertyToBe(activePage, "textContent", String.valueOf(expectedPage)));
+        wait.until(ExpectedConditions.not(
+                ExpectedConditions.attributeToBe(productCardsLocator, "href", firstProductLink)));
+        wait.until(ExpectedConditions.visibilityOfElementLocated(productCardsLocator));
     }
 
     /**
