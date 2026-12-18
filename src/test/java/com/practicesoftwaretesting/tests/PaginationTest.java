@@ -5,9 +5,14 @@ import io.qameta.allure.*;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 import static com.practicesoftwaretesting.utils.Constants.ACTIVE_PAGE_MESSAGE;
+import static com.practicesoftwaretesting.utils.Constants.CATALOG_PAGE_COUNT;
+import static com.practicesoftwaretesting.utils.Constants.DUPLICATE_PRODUCT_LINK_MESSAGE;
+import static com.practicesoftwaretesting.utils.Constants.EXPECTED_UNIQUE_PRODUCTS;
 import static com.practicesoftwaretesting.utils.Constants.LAST_PAGE_PRODUCTS_MESSAGE;
 import static com.practicesoftwaretesting.utils.Constants.NEXT_PAGE_DISABLED_MESSAGE;
 import static com.practicesoftwaretesting.utils.Constants.NEXT_PAGE_ENABLED_MESSAGE;
@@ -17,6 +22,7 @@ import static com.practicesoftwaretesting.utils.Constants.PRODUCTS_PER_PAGE;
 import static com.practicesoftwaretesting.utils.Constants.PRODUCT_COUNT_MESSAGE;
 import static com.practicesoftwaretesting.utils.Constants.REPEATED_PRODUCT_MESSAGE;
 import static com.practicesoftwaretesting.utils.Constants.RESTORED_FIRST_PAGE_PRODUCTS_MESSAGE;
+import static com.practicesoftwaretesting.utils.Constants.UNIQUE_PRODUCT_COUNT_MESSAGE;
 
 @Epic("Catalog")
 @Feature("Pagination")
@@ -75,5 +81,31 @@ public class PaginationTest extends BaseTest {
         Assert.assertTrue(homePage.isPreviousPageEnabled(), PREVIOUS_PAGE_ENABLED_MESSAGE);
         Assert.assertEqualsNoOrder(homePage.getProductTitles().toArray(), expectedProducts.toArray(),
                 LAST_PAGE_PRODUCTS_MESSAGE);
+    }
+
+    @Test
+    @Severity(SeverityLevel.NORMAL)
+    @Description("Verify the number of products per page and unique product links across all catalog pages")
+    public void verifyProductsAcrossAllPagesTest() {
+        Set<String> uniqueProductLinks = new HashSet<>();
+
+        for (int page = 1; page <= CATALOG_PAGE_COUNT; page++) {
+            homePage.waitForProductCardCount(PRODUCTS_PER_PAGE);
+            Assert.assertEquals(homePage.getActivePageNumber(), page, ACTIVE_PAGE_MESSAGE);
+
+            List<String> pageProductLinks = homePage.getProductLinks();
+            Assert.assertEquals(pageProductLinks.size(), PRODUCTS_PER_PAGE, PRODUCT_COUNT_MESSAGE + page);
+
+            for (String productLink : pageProductLinks) {
+                boolean isNewProduct = uniqueProductLinks.add(productLink);
+                Assert.assertTrue(isNewProduct, DUPLICATE_PRODUCT_LINK_MESSAGE + page + ": " + productLink);
+            }
+
+            if (page < CATALOG_PAGE_COUNT) {
+                homePage.goToNextPage();
+            }
+        }
+
+        Assert.assertEquals(uniqueProductLinks.size(), EXPECTED_UNIQUE_PRODUCTS, UNIQUE_PRODUCT_COUNT_MESSAGE);
     }
 }
