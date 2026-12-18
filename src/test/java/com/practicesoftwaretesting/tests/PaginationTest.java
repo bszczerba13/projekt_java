@@ -8,6 +8,8 @@ import org.testng.annotations.Test;
 import java.util.List;
 
 import static com.practicesoftwaretesting.utils.Constants.ACTIVE_PAGE_MESSAGE;
+import static com.practicesoftwaretesting.utils.Constants.LAST_PAGE_PRODUCTS_MESSAGE;
+import static com.practicesoftwaretesting.utils.Constants.NEXT_PAGE_DISABLED_MESSAGE;
 import static com.practicesoftwaretesting.utils.Constants.NEXT_PAGE_ENABLED_MESSAGE;
 import static com.practicesoftwaretesting.utils.Constants.PREVIOUS_PAGE_DISABLED_MESSAGE;
 import static com.practicesoftwaretesting.utils.Constants.PREVIOUS_PAGE_ENABLED_MESSAGE;
@@ -53,5 +55,25 @@ public class PaginationTest extends BaseTest {
         Assert.assertFalse(homePage.isPreviousPageEnabled(), PREVIOUS_PAGE_DISABLED_MESSAGE);
         Assert.assertTrue(homePage.isNextPageEnabled(), NEXT_PAGE_ENABLED_MESSAGE);
         Assert.assertEquals(homePage.getProductLinks(), firstPageProducts, RESTORED_FIRST_PAGE_PRODUCTS_MESSAGE);
+    }
+
+    @Test
+    @Severity(SeverityLevel.NORMAL)
+    @Description("Verify products and navigation buttons after selecting the last page by number")
+    public void navigateToLastPageTest() {
+        List<String> expectedProducts = List.of(
+                "washers", "drawer tool cabinet", "tool cabinet",
+                "leather toolbelt", "sheet sander", "belt sander",
+                "circular saw", "cordless drill 24v", "cordless drill 12v");
+
+        homePage.waitForProductCardCount(PRODUCTS_PER_PAGE);
+        homePage.goToPage(5);
+        homePage.waitForProductCardCount(PRODUCTS_PER_PAGE);
+
+        Assert.assertEquals(homePage.getActivePageNumber(), 5, ACTIVE_PAGE_MESSAGE);
+        Assert.assertFalse(homePage.isNextPageEnabled(), NEXT_PAGE_DISABLED_MESSAGE);
+        Assert.assertTrue(homePage.isPreviousPageEnabled(), PREVIOUS_PAGE_ENABLED_MESSAGE);
+        Assert.assertEqualsNoOrder(homePage.getProductTitles().toArray(), expectedProducts.toArray(),
+                LAST_PAGE_PRODUCTS_MESSAGE);
     }
 }

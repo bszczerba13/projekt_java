@@ -44,6 +44,8 @@ public final class Constants {
     // Pagination
     public static final int PRODUCTS_PER_PAGE = 9;
     public static final String ACTIVE_PAGE_MESSAGE = "Unexpected active page number";
+    public static final String LAST_PAGE_PRODUCTS_MESSAGE = "Unexpected products on the last page";
+    public static final String NEXT_PAGE_DISABLED_MESSAGE = "Next page button should be disabled";
     public static final String NEXT_PAGE_ENABLED_MESSAGE = "Next page button should be enabled";
     public static final String PREVIOUS_PAGE_ENABLED_MESSAGE = "Previous page button should be enabled";
     public static final String PREVIOUS_PAGE_DISABLED_MESSAGE = "Previous page button should be disabled";

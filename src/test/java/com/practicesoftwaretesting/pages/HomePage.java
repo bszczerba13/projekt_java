@@ -152,6 +152,12 @@ public class HomePage extends BasePage{
         changePage(previousPageButton, getActivePageNumber() - 1);
     }
 
+    @Step("Go to page {0}")
+    public void goToPage(int pageNumber) {
+        By pageButton = By.cssSelector(".pagination a[aria-label='Page-" + pageNumber + "']");
+        changePage(wait.until(ExpectedConditions.elementToBeClickable(pageButton)), pageNumber);
+    }
+
     private void changePage(WebElement button, int expectedPage) {
         String firstProductLink = productCards.get(0).getAttribute("href");
         click(button);
