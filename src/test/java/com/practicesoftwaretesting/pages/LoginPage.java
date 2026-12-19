@@ -1,5 +1,6 @@
 package com.practicesoftwaretesting.pages;
 
+import io.qameta.allure.Allure;
 import io.qameta.allure.Step;
 import org.openqa.selenium.TimeoutException;
 import org.openqa.selenium.WebDriver;
@@ -38,9 +39,8 @@ public class LoginPage extends BasePage {
         enterText(loginEmail, email);
     }
 
-    @Step("Enter password")
     public void enterPassword(String password){
-        enterText(loginPassword, password);
+        Allure.step("Enter password", () -> enterText(loginPassword, password));
     }
 
     @Step("Click login button")

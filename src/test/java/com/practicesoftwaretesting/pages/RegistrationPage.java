@@ -1,5 +1,6 @@
 package com.practicesoftwaretesting.pages;
 
+import io.qameta.allure.Allure;
 import io.qameta.allure.Step;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
@@ -121,9 +122,8 @@ public class RegistrationPage extends BasePage{
         enterText(email, userEmail);
     }
 
-    @Step("Enter password")
     public void enterPassword(String userPassword){
-        enterText(password, userPassword);
+        Allure.step("Enter password", () -> enterText(password, userPassword));
     }
 
     @Step("Click register button")
