@@ -54,17 +54,23 @@ cleanup() {
         docker compose -f "$COMPOSE_FILE" logs --no-color >"$CONTAINER_LOG" 2>&1
     fi
 
-    if [ "$DOCKER_STARTED" = true ]; then
+    if [ "$COMPOSE_ATTEMPTED" = true ]; then
 
         echo
         echo "[3/3] Stopping Docker environment..."
         echo
 
-        if docker compose -f "$COMPOSE_FILE" down --remove-orphans >"$DOCKER_DOWN_LOG" 2>&1; then
+        local down_output
+        if down_output=$(docker compose -f "$COMPOSE_FILE" down --remove-orphans 2>&1); then
             echo "Docker environment stopped."
         else
             if [ "$EXIT_CODE" -eq 0 ]; then EXIT_CODE=1; fi
             echo "Failed to stop Docker environment."
+        fi
+        if ! printf '%s\n' "$down_output" >"$DOCKER_DOWN_LOG"; then
+            echo "Could not save logs/docker-down.log." >&2
+            printf '%s\n' "$down_output" >&2
+            if [ "$EXIT_CODE" -eq 0 ]; then EXIT_CODE=1; fi
         fi
         echo
     fi

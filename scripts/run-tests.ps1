@@ -134,15 +134,25 @@ finally {
         docker compose -f $composeFile logs --no-color *> $containerLog
     }
 
-    if ($dockerStarted) {
+    if ($composeAttempted) {
 
         Write-Host "[3/3] Stopping Docker environment..."
         Write-Host
 
-        docker compose -f $composeFile down --remove-orphans *> $dockerDownLog
+        $downOutput = docker compose -f $composeFile down --remove-orphans 2>&1
+        $downExitCode = $LASTEXITCODE
 
-        if ($LASTEXITCODE -ne 0) {
-            if ($exitCode -eq 0) { $exitCode = $LASTEXITCODE }
+        try {
+            $downOutput | Out-File -LiteralPath $dockerDownLog -ErrorAction Stop
+        }
+        catch {
+            Write-Warning "Could not save logs/docker-down.log."
+            $downOutput | Out-Host
+            if ($exitCode -eq 0 -and $downExitCode -eq 0) { $exitCode = 1 }
+        }
+
+        if ($downExitCode -ne 0) {
+            if ($exitCode -eq 0) { $exitCode = $downExitCode }
             Write-Warning "Failed to stop Docker environment."
         } else {
             Write-Host "Docker environment stopped."
