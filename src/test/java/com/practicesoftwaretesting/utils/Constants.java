@@ -41,7 +41,32 @@ public final class Constants {
     // Payment methods
     public static final String CREDIT_CARD = "credit-card";
 
+    // Pagination
+    public static final String HAND_TOOLS_PAGE_MESSAGE = "Unexpected Hand Tools products on page 3";
+    public static final int PRODUCTS_PER_PAGE = 9;
+    public static final int CATALOG_PAGE_COUNT = 5;
+    public static final int EXPECTED_UNIQUE_PRODUCTS = 45;
+    public static final String MISSING_PRODUCT_LINK_MESSAGE = "Missing product href on page ";
+    public static final String EMPTY_PRODUCT_LINK_MESSAGE = "Blank product href on page ";
+    public static final String DUPLICATE_PRODUCT_LINK_MESSAGE = "Duplicate product link on page ";
+    public static final String UNIQUE_PRODUCT_COUNT_MESSAGE = "Unexpected number of unique product links";
+    public static final String ACTIVE_PAGE_MESSAGE = "Unexpected active page number";
+    public static final String LAST_PAGE_PRODUCTS_MESSAGE = "Unexpected products on the last page";
+    public static final String NEXT_PAGE_DISABLED_MESSAGE = "Next page button should be disabled";
+    public static final String NEXT_PAGE_ENABLED_MESSAGE = "Next page button should be enabled";
+    public static final String PREVIOUS_PAGE_ENABLED_MESSAGE = "Previous page button should be enabled";
+    public static final String PREVIOUS_PAGE_DISABLED_MESSAGE = "Previous page button should be disabled";
+    public static final String PRODUCT_COUNT_MESSAGE = "Unexpected number of products on page ";
+    public static final String REPEATED_PRODUCT_MESSAGE =
+            "Product from the first page also appears on the second page: ";
+    public static final String RESTORED_FIRST_PAGE_PRODUCTS_MESSAGE =
+            "Returning to the first page should restore the original products in the same order";
+
     // Sorting
+    public static final String SELECTED_SORT_MESSAGE = "Unexpected sort option on page ";
+    public static final String PRICE_ORDER_MESSAGE = "Prices should be in ascending order on page ";
+    public static final String PAGE_PRICE_BOUNDARY_MESSAGE =
+            "The last price on page 1 should not exceed the first price on page 2";
 
     public static final String SORT_PRICE_ASC = "price,asc";
     public static final String SORT_PRICE_DESC = "price,desc";
@@ -54,6 +79,7 @@ public final class Constants {
     public static final String PRODUCT_NAME_SORT_ORDER_MESSAGE = "Product names are not in the expected order for ";
 
     // Product filtering
+    public static final String HAND_TOOLS_CATEGORY = "Hand Tools";
     public static final String PLIERS_CATEGORY = "Pliers";
     public static final String WRENCH_CATEGORY = "Wrench";
     public static final String FORGEFLEX_BRAND = "ForgeFlex Tools";

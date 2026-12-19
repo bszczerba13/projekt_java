@@ -38,6 +38,21 @@ public class HomePage extends BasePage{
     @FindBy (css = "a[data-test^='product-']")
     private List<WebElement> productCards;
 
+    @FindBy(css = "[data-test='pagination-next']")
+    private WebElement nextPageButton;
+
+    @FindBy(css = "[data-test='pagination-prev']")
+    private WebElement previousPageButton;
+
+    @FindBy(css = ".pagination .page-item.active a")
+    private WebElement activePage;
+
+    @FindBy(xpath = "//a[@data-test='pagination-next']/parent::li")
+    private WebElement nextPageItem;
+
+    @FindBy(xpath = "//a[@data-test='pagination-prev']/parent::li")
+    private WebElement previousPageItem;
+
     private By outOfStockProduct = By.cssSelector("[data-test='out-of-stock']");
 
     private By ecoBadge = By.cssSelector("[data-test='eco-badge']");
@@ -79,6 +94,10 @@ public class HomePage extends BasePage{
         waitForPresence(sortingCompleted);
     }
 
+    public String getSelectedSortOption() {
+        return getValue(sortList);
+    }
+
     public List<String> getProductTitles(){
         List<String> elements = getTexts(productTitle);
         return elements.stream().map(String::toLowerCase).toList();
@@ -105,6 +124,53 @@ public class HomePage extends BasePage{
 
     public void waitForProductCardCount(int expectedCount){
         wait.until(ExpectedConditions.numberOfElementsToBe(productCardsLocator, expectedCount));
+    }
+
+    public int getActivePageNumber() {
+        return Integer.parseInt(getText(activePage));
+    }
+
+    public boolean isNextPageEnabled() {
+        return !nextPageItem.getDomAttribute("class").contains("disabled");
+    }
+
+    public boolean isPreviousPageEnabled() {
+        return !previousPageItem.getDomAttribute("class").contains("disabled");
+    }
+
+    public List<String> getProductLinks() {
+        List<String> productLinks = new ArrayList<>();
+        for (WebElement product : productCards) {
+            productLinks.add(product.getDomAttribute("href"));
+        }
+        return productLinks;
+    }
+
+    @Step("Go to the next page")
+    public void goToNextPage() {
+        changePage(nextPageButton, getActivePageNumber() + 1);
+    }
+
+    @Step("Go to the previous page")
+    public void goToPreviousPage() {
+        changePage(previousPageButton, getActivePageNumber() - 1);
+    }
+
+    @Step("Go to page {0}")
+    public void goToPage(int pageNumber) {
+        By pageButton = By.cssSelector(".pagination a[aria-label='Page-" + pageNumber + "']");
+        changePage(wait.until(ExpectedConditions.elementToBeClickable(pageButton)), pageNumber);
+    }
+
+    private void changePage(WebElement button, int expectedPage) {
+        String firstProductLink = productCards.get(0).getAttribute("href");
+        click(button);
+
+        wait.until(ExpectedConditions.refreshed(
+                ExpectedConditions.domPropertyToBe(activePage, "textContent", String.valueOf(expectedPage))));
+        wait.until(ExpectedConditions.refreshed(ExpectedConditions.not(
+                ExpectedConditions.attributeToBe(productCardsLocator, "href", firstProductLink))));
+        wait.until(ExpectedConditions.visibilityOfElementLocated(productCardsLocator));
     }
 
     /**
