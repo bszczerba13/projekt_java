@@ -42,6 +42,7 @@ public final class Constants {
     public static final String CREDIT_CARD = "credit-card";
 
     // Pagination
+    public static final String HAND_TOOLS_PAGE_MESSAGE = "Unexpected Hand Tools products on page 3";
     public static final int PRODUCTS_PER_PAGE = 9;
     public static final int CATALOG_PAGE_COUNT = 5;
     public static final int EXPECTED_UNIQUE_PRODUCTS = 45;
@@ -72,6 +73,7 @@ public final class Constants {
     public static final String PRODUCT_NAME_SORT_ORDER_MESSAGE = "Product names are not in the expected order for ";
 
     // Product filtering
+    public static final String HAND_TOOLS_CATEGORY = "Hand Tools";
     public static final String PLIERS_CATEGORY = "Pliers";
     public static final String WRENCH_CATEGORY = "Wrench";
     public static final String FORGEFLEX_BRAND = "ForgeFlex Tools";

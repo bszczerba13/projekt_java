@@ -11,8 +11,11 @@ import java.util.Set;
 
 import static com.practicesoftwaretesting.utils.Constants.ACTIVE_PAGE_MESSAGE;
 import static com.practicesoftwaretesting.utils.Constants.CATALOG_PAGE_COUNT;
+import static com.practicesoftwaretesting.utils.Constants.CATEGORY_SELECTED_MESSAGE;
 import static com.practicesoftwaretesting.utils.Constants.DUPLICATE_PRODUCT_LINK_MESSAGE;
 import static com.practicesoftwaretesting.utils.Constants.EXPECTED_UNIQUE_PRODUCTS;
+import static com.practicesoftwaretesting.utils.Constants.HAND_TOOLS_CATEGORY;
+import static com.practicesoftwaretesting.utils.Constants.HAND_TOOLS_PAGE_MESSAGE;
 import static com.practicesoftwaretesting.utils.Constants.LAST_PAGE_PRODUCTS_MESSAGE;
 import static com.practicesoftwaretesting.utils.Constants.NEXT_PAGE_DISABLED_MESSAGE;
 import static com.practicesoftwaretesting.utils.Constants.NEXT_PAGE_ENABLED_MESSAGE;
@@ -107,5 +110,24 @@ public class PaginationTest extends BaseTest {
         }
 
         Assert.assertEquals(uniqueProductLinks.size(), EXPECTED_UNIQUE_PRODUCTS, UNIQUE_PRODUCT_COUNT_MESSAGE);
+    }
+
+    @Test
+    @Severity(SeverityLevel.NORMAL)
+    @Description("Verify the Hand Tools filter and products on the third page of filtered results")
+    public void paginateFilteredProductsTest() {
+        List<String> expectedProducts = List.of(
+                "chisels set", "wood carving chisels", "swiss woodcarving chisels",
+                "tape measure 7.5m", "measuring tape", "tape measure 5m", "square ruler");
+
+        homePage.filter.filterByCategory(HAND_TOOLS_CATEGORY);
+        homePage.goToPage(3);
+        homePage.waitForProductCardCount(expectedProducts.size());
+
+        Assert.assertTrue(homePage.filter.isCategorySelected(HAND_TOOLS_CATEGORY), CATEGORY_SELECTED_MESSAGE);
+        Assert.assertEquals(homePage.getActivePageNumber(), 3, ACTIVE_PAGE_MESSAGE);
+        Assert.assertFalse(homePage.isNextPageEnabled(), NEXT_PAGE_DISABLED_MESSAGE);
+        Assert.assertEqualsNoOrder(homePage.getProductTitles().toArray(), expectedProducts.toArray(),
+                HAND_TOOLS_PAGE_MESSAGE);
     }
 }
