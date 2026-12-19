@@ -15,10 +15,12 @@ import static com.practicesoftwaretesting.utils.Constants.ACTIVE_PAGE_MESSAGE;
 import static com.practicesoftwaretesting.utils.Constants.CATALOG_PAGE_COUNT;
 import static com.practicesoftwaretesting.utils.Constants.CATEGORY_SELECTED_MESSAGE;
 import static com.practicesoftwaretesting.utils.Constants.DUPLICATE_PRODUCT_LINK_MESSAGE;
+import static com.practicesoftwaretesting.utils.Constants.EMPTY_PRODUCT_LINK_MESSAGE;
 import static com.practicesoftwaretesting.utils.Constants.EXPECTED_UNIQUE_PRODUCTS;
 import static com.practicesoftwaretesting.utils.Constants.HAND_TOOLS_CATEGORY;
 import static com.practicesoftwaretesting.utils.Constants.HAND_TOOLS_PAGE_MESSAGE;
 import static com.practicesoftwaretesting.utils.Constants.LAST_PAGE_PRODUCTS_MESSAGE;
+import static com.practicesoftwaretesting.utils.Constants.MISSING_PRODUCT_LINK_MESSAGE;
 import static com.practicesoftwaretesting.utils.Constants.NEXT_PAGE_DISABLED_MESSAGE;
 import static com.practicesoftwaretesting.utils.Constants.NEXT_PAGE_ENABLED_MESSAGE;
 import static com.practicesoftwaretesting.utils.Constants.PAGE_PRICE_BOUNDARY_MESSAGE;
@@ -82,10 +84,10 @@ public class PaginationTest extends BaseTest {
                 "circular saw", "cordless drill 24v", "cordless drill 12v");
 
         homePage.waitForProductCardCount(PRODUCTS_PER_PAGE);
-        homePage.goToPage(5);
+        homePage.goToPage(CATALOG_PAGE_COUNT);
         homePage.waitForProductCardCount(PRODUCTS_PER_PAGE);
 
-        Assert.assertEquals(homePage.getActivePageNumber(), 5, ACTIVE_PAGE_MESSAGE);
+        Assert.assertEquals(homePage.getActivePageNumber(), CATALOG_PAGE_COUNT, ACTIVE_PAGE_MESSAGE);
         Assert.assertFalse(homePage.isNextPageEnabled(), NEXT_PAGE_DISABLED_MESSAGE);
         Assert.assertTrue(homePage.isPreviousPageEnabled(), PREVIOUS_PAGE_ENABLED_MESSAGE);
         Assert.assertEqualsNoOrder(homePage.getProductTitles().toArray(), expectedProducts.toArray(),
@@ -106,6 +108,8 @@ public class PaginationTest extends BaseTest {
             Assert.assertEquals(pageProductLinks.size(), PRODUCTS_PER_PAGE, PRODUCT_COUNT_MESSAGE + page);
 
             for (String productLink : pageProductLinks) {
+                Assert.assertNotNull(productLink, MISSING_PRODUCT_LINK_MESSAGE + page);
+                Assert.assertFalse(productLink.isBlank(), EMPTY_PRODUCT_LINK_MESSAGE + page);
                 boolean isNewProduct = uniqueProductLinks.add(productLink);
                 Assert.assertTrue(isNewProduct, DUPLICATE_PRODUCT_LINK_MESSAGE + page + ": " + productLink);
             }

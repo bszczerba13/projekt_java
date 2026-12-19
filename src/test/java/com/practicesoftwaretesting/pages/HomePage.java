@@ -141,7 +141,7 @@ public class HomePage extends BasePage{
     public List<String> getProductLinks() {
         List<String> productLinks = new ArrayList<>();
         for (WebElement product : productCards) {
-            productLinks.add(product.getAttribute("href"));
+            productLinks.add(product.getDomAttribute("href"));
         }
         return productLinks;
     }
@@ -166,9 +166,10 @@ public class HomePage extends BasePage{
         String firstProductLink = productCards.get(0).getAttribute("href");
         click(button);
 
-        wait.until(ExpectedConditions.domPropertyToBe(activePage, "textContent", String.valueOf(expectedPage)));
-        wait.until(ExpectedConditions.not(
-                ExpectedConditions.attributeToBe(productCardsLocator, "href", firstProductLink)));
+        wait.until(ExpectedConditions.refreshed(
+                ExpectedConditions.domPropertyToBe(activePage, "textContent", String.valueOf(expectedPage))));
+        wait.until(ExpectedConditions.refreshed(ExpectedConditions.not(
+                ExpectedConditions.attributeToBe(productCardsLocator, "href", firstProductLink))));
         wait.until(ExpectedConditions.visibilityOfElementLocated(productCardsLocator));
     }
 

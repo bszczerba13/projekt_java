@@ -46,6 +46,8 @@ public final class Constants {
     public static final int PRODUCTS_PER_PAGE = 9;
     public static final int CATALOG_PAGE_COUNT = 5;
     public static final int EXPECTED_UNIQUE_PRODUCTS = 45;
+    public static final String MISSING_PRODUCT_LINK_MESSAGE = "Missing product href on page ";
+    public static final String EMPTY_PRODUCT_LINK_MESSAGE = "Blank product href on page ";
     public static final String DUPLICATE_PRODUCT_LINK_MESSAGE = "Duplicate product link on page ";
     public static final String UNIQUE_PRODUCT_COUNT_MESSAGE = "Unexpected number of unique product links";
     public static final String ACTIVE_PAGE_MESSAGE = "Unexpected active page number";
