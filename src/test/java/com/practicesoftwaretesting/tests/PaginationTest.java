@@ -5,6 +5,8 @@ import io.qameta.allure.*;
 import org.testng.Assert;
 import org.testng.annotations.Test;
 
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -19,12 +21,16 @@ import static com.practicesoftwaretesting.utils.Constants.HAND_TOOLS_PAGE_MESSAG
 import static com.practicesoftwaretesting.utils.Constants.LAST_PAGE_PRODUCTS_MESSAGE;
 import static com.practicesoftwaretesting.utils.Constants.NEXT_PAGE_DISABLED_MESSAGE;
 import static com.practicesoftwaretesting.utils.Constants.NEXT_PAGE_ENABLED_MESSAGE;
+import static com.practicesoftwaretesting.utils.Constants.PAGE_PRICE_BOUNDARY_MESSAGE;
 import static com.practicesoftwaretesting.utils.Constants.PREVIOUS_PAGE_DISABLED_MESSAGE;
 import static com.practicesoftwaretesting.utils.Constants.PREVIOUS_PAGE_ENABLED_MESSAGE;
+import static com.practicesoftwaretesting.utils.Constants.PRICE_ORDER_MESSAGE;
 import static com.practicesoftwaretesting.utils.Constants.PRODUCTS_PER_PAGE;
 import static com.practicesoftwaretesting.utils.Constants.PRODUCT_COUNT_MESSAGE;
 import static com.practicesoftwaretesting.utils.Constants.REPEATED_PRODUCT_MESSAGE;
 import static com.practicesoftwaretesting.utils.Constants.RESTORED_FIRST_PAGE_PRODUCTS_MESSAGE;
+import static com.practicesoftwaretesting.utils.Constants.SELECTED_SORT_MESSAGE;
+import static com.practicesoftwaretesting.utils.Constants.SORT_PRICE_ASC;
 import static com.practicesoftwaretesting.utils.Constants.UNIQUE_PRODUCT_COUNT_MESSAGE;
 
 @Epic("Catalog")
@@ -129,5 +135,34 @@ public class PaginationTest extends BaseTest {
         Assert.assertFalse(homePage.isNextPageEnabled(), NEXT_PAGE_DISABLED_MESSAGE);
         Assert.assertEqualsNoOrder(homePage.getProductTitles().toArray(), expectedProducts.toArray(),
                 HAND_TOOLS_PAGE_MESSAGE);
+    }
+
+    @Test
+    @Severity(SeverityLevel.NORMAL)
+    @Description("Verify ascending price sorting is preserved when navigating from page 1 to page 2")
+    public void maintainPriceSortingAcrossPagesTest() {
+        homePage.waitForProductCardCount(PRODUCTS_PER_PAGE);
+        Assert.assertEquals(homePage.getActivePageNumber(), 1, ACTIVE_PAGE_MESSAGE);
+        homePage.sortBy(SORT_PRICE_ASC);
+        List<Double> firstPagePrices = verifyAscendingPricesOnPage(1);
+
+        homePage.goToNextPage();
+        List<Double> secondPagePrices = verifyAscendingPricesOnPage(2);
+
+        Assert.assertTrue(firstPagePrices.getLast() <= secondPagePrices.getFirst(),
+                PAGE_PRICE_BOUNDARY_MESSAGE);
+    }
+
+    private List<Double> verifyAscendingPricesOnPage(int pageNumber) {
+        homePage.waitForProductCardCount(PRODUCTS_PER_PAGE);
+        Assert.assertEquals(homePage.getActivePageNumber(), pageNumber, ACTIVE_PAGE_MESSAGE);
+        Assert.assertEquals(homePage.getSelectedSortOption(), SORT_PRICE_ASC, SELECTED_SORT_MESSAGE + pageNumber);
+
+        List<Double> prices = homePage.getProductPrices();
+        Assert.assertEquals(prices.size(), PRODUCTS_PER_PAGE, PRODUCT_COUNT_MESSAGE + pageNumber);
+        List<Double> expectedPrices = new ArrayList<>(prices);
+        Collections.sort(expectedPrices);
+        Assert.assertEquals(prices, expectedPrices, PRICE_ORDER_MESSAGE + pageNumber);
+        return prices;
     }
 }

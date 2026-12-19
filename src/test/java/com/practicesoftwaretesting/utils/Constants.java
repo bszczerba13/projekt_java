@@ -61,6 +61,10 @@ public final class Constants {
             "Returning to the first page should restore the original products in the same order";
 
     // Sorting
+    public static final String SELECTED_SORT_MESSAGE = "Unexpected sort option on page ";
+    public static final String PRICE_ORDER_MESSAGE = "Prices should be in ascending order on page ";
+    public static final String PAGE_PRICE_BOUNDARY_MESSAGE =
+            "The last price on page 1 should not exceed the first price on page 2";
 
     public static final String SORT_PRICE_ASC = "price,asc";
     public static final String SORT_PRICE_DESC = "price,desc";

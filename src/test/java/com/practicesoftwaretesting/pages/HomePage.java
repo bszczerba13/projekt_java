@@ -94,6 +94,10 @@ public class HomePage extends BasePage{
         waitForPresence(sortingCompleted);
     }
 
+    public String getSelectedSortOption() {
+        return getValue(sortList);
+    }
+
     public List<String> getProductTitles(){
         List<String> elements = getTexts(productTitle);
         return elements.stream().map(String::toLowerCase).toList();
