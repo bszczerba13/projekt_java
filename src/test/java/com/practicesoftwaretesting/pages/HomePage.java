@@ -44,13 +44,13 @@ public class HomePage extends BasePage{
     @FindBy(css = "[data-test='pagination-prev']")
     private WebElement previousPageButton;
 
-    @FindBy(css = ".pagination .page-item.active a")
+    @FindBy(css = ".pagination .page-item.active .page-link")
     private WebElement activePage;
 
-    @FindBy(xpath = "//a[@data-test='pagination-next']/parent::li")
+    @FindBy(xpath = "//*[@data-test='pagination-next']/parent::li")
     private WebElement nextPageItem;
 
-    @FindBy(xpath = "//a[@data-test='pagination-prev']/parent::li")
+    @FindBy(xpath = "//*[@data-test='pagination-prev']/parent::li")
     private WebElement previousPageItem;
 
     private By outOfStockProduct = By.cssSelector("[data-test='out-of-stock']");
@@ -158,7 +158,7 @@ public class HomePage extends BasePage{
 
     @Step("Go to page {0}")
     public void goToPage(int pageNumber) {
-        By pageButton = By.cssSelector(".pagination a[aria-label='Page-" + pageNumber + "']");
+        By pageButton = By.cssSelector(".pagination [aria-label='Page-" + pageNumber + "']");
         changePage(wait.until(ExpectedConditions.elementToBeClickable(pageButton)), pageNumber);
     }
 
