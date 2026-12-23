@@ -23,12 +23,14 @@ public class CartPage extends BasePage{
     private static final String PRODUCT_QUANTITY_SELECTOR = "[data-test='product-quantity']";
     private static final String PRODUCT_PRICE_SELECTOR = "[data-test='product-price']";
     private static final String LINE_PRICE_SELECTOR = "[data-test='line-price']";
+    private static final String REMOVE_PRODUCT_SELECTOR = "a.btn-danger";
 
     private final By productRowsLocator = By.cssSelector("app-cart table > tbody > tr:not(:has(> td[data-test^='cart-']))");
     private final By productTitleLocator = By.cssSelector(PRODUCT_TITLE_SELECTOR);
     private final By productQuantityLocator = By.cssSelector(PRODUCT_QUANTITY_SELECTOR);
     private final By productPriceLocator = By.cssSelector(PRODUCT_PRICE_SELECTOR);
     private final By linePriceLocator = By.cssSelector(LINE_PRICE_SELECTOR);
+    private final By removeProductLocator = By.cssSelector(REMOVE_PRODUCT_SELECTOR);
 
     @FindBy (css = PRODUCT_TITLE_SELECTOR)
     private WebElement cartProductName;
@@ -45,7 +47,7 @@ public class CartPage extends BasePage{
     @FindBy (css = LINE_PRICE_SELECTOR)
     private WebElement linePrice;
 
-    @FindBy (css = "a.btn-danger")
+    @FindBy (css = REMOVE_PRODUCT_SELECTOR)
     private WebElement removeProductButton;
 
     @FindBy (css = "p.ng-star-inserted")
@@ -137,6 +139,12 @@ public class CartPage extends BasePage{
     @Step("Remove product from shopping cart")
     public void removeProduct(){
         click(removeProductButton);
+    }
+
+    @Step("Remove product from shopping cart: {productName}")
+    public void removeProduct(String productName){
+        WebElement row = findProductRow(productName);
+        click(row.findElement(removeProductLocator));
     }
 
     public String getEmptyCartInfo(){

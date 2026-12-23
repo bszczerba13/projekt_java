@@ -70,7 +70,8 @@ public class CartTest extends BaseTest {
                 productPage = openProductWithoutEcoDiscount();
             } else {
                 homePage = productPage.header.goToHomePage();
-                productPage = openProductWithoutEcoDiscount(expectedProductPrices.keySet());
+                productPage = openProductWithoutEcoDiscount(expectedProductPrices.keySet(),
+                        DIFFERENT_CART_PRODUCT_COUNT);
             }
 
             String productName = productPage.getProductName().trim();
@@ -169,6 +170,32 @@ public class CartTest extends BaseTest {
 
     @Test
     @Severity(SeverityLevel.NORMAL)
+    @Description("Verify removing one of two products updates the cart and persists after refresh")
+    public void removeOneOfTwoProductsTest(){
+        productPage = openProductWithoutEcoDiscount();
+        String firstProductName = productPage.getProductName().trim();
+        Double firstProductPrice = productPage.getProductPrice();
+        productPage.addProductToCart();
+        productPage.header.waitForCartQuantity(1);
+
+        homePage = productPage.header.goToHomePage();
+        productPage = openProductWithoutEcoDiscount(Set.of(firstProductName), 2);
+        String secondProductName = productPage.getProductName().trim();
+        productPage.addProductToCart();
+        productPage.header.waitForCartQuantity(2);
+
+        cartPage = productPage.header.goToCart();
+        cartPage.waitForProductRowCount(2);
+        Assert.assertEquals(cartPage.getProductRowCount(), 2, CART_ROW_COUNT_MESSAGE);
+        cartPage.removeProduct(secondProductName);
+
+        assertSingleProductInCart(firstProductName, firstProductPrice, 1);
+        cartPage.refresh();
+        assertSingleProductInCart(firstProductName, firstProductPrice, 1);
+    }
+
+    @Test
+    @Severity(SeverityLevel.NORMAL)
     @Description("Verify changing product quantity updates cart prices and persists after refresh")
     public void changeProductQuantityTest(){
         productPage = openProductWithoutEcoDiscount();
@@ -199,11 +226,11 @@ public class CartTest extends BaseTest {
         return selectedProduct;
     }
 
-    private ProductPage openProductWithoutEcoDiscount(Set<String> excludedProductNames){
+    private ProductPage openProductWithoutEcoDiscount(Set<String> excludedProductNames, int requiredProductCount){
         ProductPage selectedProduct = homePage.openFirstAvailableProductWithoutEcoBadge(excludedProductNames);
         if (selectedProduct == null) {
             throw new SkipException(String.format(NOT_ENOUGH_AVAILABLE_PRODUCTS_MESSAGE,
-                    DIFFERENT_CART_PRODUCT_COUNT, excludedProductNames.size()));
+                    requiredProductCount, excludedProductNames.size()));
         }
         return selectedProduct;
     }
