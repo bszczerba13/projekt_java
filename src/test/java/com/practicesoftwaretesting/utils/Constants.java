@@ -40,6 +40,7 @@ public final class Constants {
     public static final double CART_PRICE_TOLERANCE = 0.001;
     public static final String CART_QUANTITY_MESSAGE = "Unexpected number of items in the cart";
     public static final String CART_ROW_COUNT_MESSAGE = "Unexpected number of product rows in the cart";
+    public static final String CART_PRODUCT_NAME_MESSAGE = "Unexpected product name in the cart";
     public static final String CART_PRODUCT_NAMES_MESSAGE = "Unexpected set of products in the cart";
     public static final String CART_PRODUCT_QUANTITY_MESSAGE = "Unexpected cart quantity for ";
     public static final String CART_PRODUCT_PRICE_MESSAGE = "Unexpected unit price for ";

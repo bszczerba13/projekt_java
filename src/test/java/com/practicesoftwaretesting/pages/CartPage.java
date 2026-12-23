@@ -1,6 +1,7 @@
 package com.practicesoftwaretesting.pages;
 
 import com.practicesoftwaretesting.data.CartProductData;
+import com.practicesoftwaretesting.pages.components.HeaderComponent;
 import io.qameta.allure.Step;
 import org.openqa.selenium.By;
 import org.openqa.selenium.Keys;
@@ -53,9 +54,12 @@ public class CartPage extends BasePage{
     @FindBy (css = "[data-test='proceed-1']")
     private WebElement proceedToCheckoutButtonCartStep;
 
+    public HeaderComponent header;
+
     public CartPage(WebDriver driver){
         super(driver);
         verifyPage();
+        header = new HeaderComponent(driver);
     }
 
     public String getCartProductName(){

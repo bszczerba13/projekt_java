@@ -17,6 +17,7 @@ import java.util.Set;
 
 import static com.practicesoftwaretesting.utils.Constants.CART_LINE_PRICE_MESSAGE;
 import static com.practicesoftwaretesting.utils.Constants.CART_PRICE_TOLERANCE;
+import static com.practicesoftwaretesting.utils.Constants.CART_PRODUCT_NAME_MESSAGE;
 import static com.practicesoftwaretesting.utils.Constants.CART_PRODUCT_NAMES_MESSAGE;
 import static com.practicesoftwaretesting.utils.Constants.CART_PRODUCT_PRICE_MESSAGE;
 import static com.practicesoftwaretesting.utils.Constants.CART_PRODUCT_QUANTITY_MESSAGE;
@@ -112,6 +113,47 @@ public class CartTest extends BaseTest {
                 CART_PRODUCT_PRICE_MESSAGE + product.productName);
         Assert.assertEquals(product.linePrice, expectedPrice,
                 CART_LINE_PRICE_MESSAGE + product.productName);
+    }
+
+    @Test
+    @Severity(SeverityLevel.NORMAL)
+    @Description("Verify adding the same product twice creates one cart row with two units and persists after refresh")
+    public void addSameProductTwiceTest(){
+        productPage = openProductWithoutEcoDiscount();
+        String productName = productPage.getProductName().trim();
+        Double productPrice = productPage.getProductPrice();
+
+        productPage.addProductToCart();
+        productPage.header.waitForCartQuantity(1);
+        productPage.addProductToCart();
+        productPage.header.waitForCartQuantity(2);
+
+        cartPage = productPage.header.goToCart();
+        assertSingleProductInCart(productName, productPrice, 2);
+        cartPage.refresh();
+        assertSingleProductInCart(productName, productPrice, 2);
+    }
+
+    private void assertSingleProductInCart(String expectedProductName, Double expectedProductPrice,
+                                           int expectedQuantity){
+        cartPage.header.waitForCartQuantity(expectedQuantity);
+        Assert.assertEquals(cartPage.header.getCartQuantity(), Integer.valueOf(expectedQuantity),
+                CART_QUANTITY_MESSAGE);
+        cartPage.waitForProductRowCount(1);
+        List<CartProductData> cartProducts = cartPage.getCartProducts();
+        Assert.assertEquals(cartProducts.size(), 1, CART_ROW_COUNT_MESSAGE);
+
+        CartProductData product = cartProducts.getFirst();
+        double expectedTotalPrice = expectedProductPrice * expectedQuantity;
+        Assert.assertEquals(product.productName, expectedProductName, CART_PRODUCT_NAME_MESSAGE);
+        Assert.assertEquals(product.quantity, Integer.valueOf(expectedQuantity),
+                CART_PRODUCT_QUANTITY_MESSAGE + expectedProductName);
+        Assert.assertEquals(product.productPrice, expectedProductPrice,
+                CART_PRODUCT_PRICE_MESSAGE + expectedProductName);
+        Assert.assertEquals(product.linePrice.doubleValue(), expectedTotalPrice,
+                CART_PRICE_TOLERANCE, CART_LINE_PRICE_MESSAGE + expectedProductName);
+        Assert.assertEquals(cartPage.getCartTotalPrice().doubleValue(), expectedTotalPrice,
+                CART_PRICE_TOLERANCE, CART_TOTAL_MESSAGE);
     }
 
     @Test
