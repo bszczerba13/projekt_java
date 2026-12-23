@@ -1,29 +1,47 @@
 package com.practicesoftwaretesting.pages;
 
+import com.practicesoftwaretesting.data.CartProductData;
 import io.qameta.allure.Step;
 import org.openqa.selenium.By;
 import org.openqa.selenium.Keys;
+import org.openqa.selenium.NoSuchElementException;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.ExpectedConditions;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import static com.practicesoftwaretesting.utils.Constants.PRODUCT_NOT_FOUND_IN_CART_MESSAGE;
 import static com.practicesoftwaretesting.utils.Constants.PRODUCT_QUANTITY_UPDATED_MESSAGE;
 
 public class CartPage extends BasePage{
 
-    @FindBy (css = "[data-test='product-title']")
+    private static final String PRODUCT_TITLE_SELECTOR = "[data-test='product-title']";
+    private static final String PRODUCT_QUANTITY_SELECTOR = "[data-test='product-quantity']";
+    private static final String PRODUCT_PRICE_SELECTOR = "[data-test='product-price']";
+    private static final String LINE_PRICE_SELECTOR = "[data-test='line-price']";
+
+    private final By productRowsLocator = By.cssSelector("app-cart table > tbody > tr:not(:has(> td[data-test^='cart-']))");
+    private final By productTitleLocator = By.cssSelector(PRODUCT_TITLE_SELECTOR);
+    private final By productQuantityLocator = By.cssSelector(PRODUCT_QUANTITY_SELECTOR);
+    private final By productPriceLocator = By.cssSelector(PRODUCT_PRICE_SELECTOR);
+    private final By linePriceLocator = By.cssSelector(LINE_PRICE_SELECTOR);
+
+    @FindBy (css = PRODUCT_TITLE_SELECTOR)
     private WebElement cartProductName;
 
     @FindBy (css = "[data-test='cart-total']")
     private WebElement cartTotalPrice;
 
-    @FindBy (css = "[data-test='product-quantity']")
+    @FindBy (css = PRODUCT_QUANTITY_SELECTOR)
     private WebElement productQuantity;
 
-    @FindBy (css = "[data-test='product-price']")
+    @FindBy (css = PRODUCT_PRICE_SELECTOR)
     private WebElement productPrice;
 
-    @FindBy (css = "[data-test='line-price']")
+    @FindBy (css = LINE_PRICE_SELECTOR)
     private WebElement linePrice;
 
     @FindBy (css = "a.btn-danger")
@@ -44,8 +62,43 @@ public class CartPage extends BasePage{
         return getText(cartProductName).trim();
     }
 
+    public void waitForProductRowCount(int expectedCount){
+        waitForNumberOfElements(productRowsLocator, expectedCount);
+    }
+
+    public int getProductRowCount(){
+        return driver.findElements(productRowsLocator).size();
+    }
+
+    private WebElement findProductRow(String productName){
+        for (WebElement row : driver.findElements(productRowsLocator)) {
+            String currentProductName = getText(row.findElement(productTitleLocator)).trim();
+            if (currentProductName.equals(productName)) {
+                return row;
+            }
+        }
+        throw new NoSuchElementException(PRODUCT_NOT_FOUND_IN_CART_MESSAGE + productName);
+    }
+
+    public List<CartProductData> getCartProducts(){
+        List<CartProductData> products = new ArrayList<>();
+        List<WebElement> rows = driver.findElements(productRowsLocator);
+
+        for (WebElement row : rows) {
+            CartProductData product = new CartProductData();
+            product.productName = getText(row.findElement(productTitleLocator)).trim();
+            product.quantity = Integer.parseInt(getValue(row.findElement(productQuantityLocator)));
+            String productPriceText = getText(row.findElement(productPriceLocator));
+            String linePriceText = getText(row.findElement(linePriceLocator));
+            product.productPrice = Double.parseDouble(productPriceText.replace("$", "").trim());
+            product.linePrice = Double.parseDouble(linePriceText.replace("$", "").trim());
+            products.add(product);
+        }
+        return products;
+    }
+
     public Double getCartTotalPrice(){
-        return Double.parseDouble(getText(cartTotalPrice).replace("$", "").trim());
+        return Double.parseDouble(getText(cartTotalPrice).replace("$", "").replace(",", "").trim());
     }
 
     public Integer getProductQuantity(){

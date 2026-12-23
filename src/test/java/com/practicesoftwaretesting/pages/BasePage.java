@@ -73,6 +73,14 @@ public class BasePage {
         wait.until(ExpectedConditions.invisibilityOf(element));
     }
 
+    protected void waitForText(By locator, String expectedText) {
+        wait.until(ExpectedConditions.textToBe(locator, expectedText));
+    }
+
+    protected void waitForNumberOfElements(By locator, int expectedCount) {
+        wait.until(ExpectedConditions.numberOfElementsToBe(locator, expectedCount));
+    }
+
     protected void click(WebElement element) {
         waitForClickable(element).click();
     }

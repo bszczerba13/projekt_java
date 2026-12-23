@@ -11,11 +11,16 @@ import com.practicesoftwaretesting.pages.components.HeaderComponent;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
 
 /**
  * Home page containing products, sorting and filtering actions.
  */
 public class HomePage extends BasePage{
+
+    private static final String PRODUCT_NAME_SELECTOR = "[data-test='product-name']";
+    private static final String PRODUCT_CARDS_SELECTOR = "a[data-test^='product-']";
+    private static final String NEXT_PAGE_BUTTON_SELECTOR = "[data-test='pagination-next']";
 
     @FindBy (css = "[data-test='product-price']")
     private List<WebElement> productPrice;
@@ -32,13 +37,13 @@ public class HomePage extends BasePage{
     @FindBy (css = "[data-test='no-results']")
     private WebElement noSearchResults;
 
-    @FindBy (css = "[data-test='product-name']")
+    @FindBy (css = PRODUCT_NAME_SELECTOR)
     private List<WebElement> productTitle;
 
-    @FindBy (css = "a[data-test^='product-']")
+    @FindBy (css = PRODUCT_CARDS_SELECTOR)
     private List<WebElement> productCards;
 
-    @FindBy(css = "[data-test='pagination-next']")
+    @FindBy(css = NEXT_PAGE_BUTTON_SELECTOR)
     private WebElement nextPageButton;
 
     @FindBy(css = "[data-test='pagination-prev']")
@@ -56,12 +61,13 @@ public class HomePage extends BasePage{
     private By outOfStockProduct = By.cssSelector("[data-test='out-of-stock']");
 
     private By ecoBadge = By.cssSelector("[data-test='eco-badge']");
+    private final By productNameLocator = By.cssSelector(PRODUCT_NAME_SELECTOR);
+    private final By nextPageButtonLocator = By.cssSelector(NEXT_PAGE_BUTTON_SELECTOR);
 
     private By sortingCompleted = By.cssSelector("[data-test='sorting_completed']");
     private final By searchCompleted = By.cssSelector("[data-test='search_completed']");
 
-    private final By productCardsLocator =
-            By.cssSelector("a[data-test^='product-']");
+    private final By productCardsLocator = By.cssSelector(PRODUCT_CARDS_SELECTOR);
 
     public FilterComponent filter;
     public HeaderComponent header;
@@ -123,7 +129,7 @@ public class HomePage extends BasePage{
     }
 
     public void waitForProductCardCount(int expectedCount){
-        wait.until(ExpectedConditions.numberOfElementsToBe(productCardsLocator, expectedCount));
+        waitForNumberOfElements(productCardsLocator, expectedCount);
     }
 
     public int getActivePageNumber() {
@@ -193,20 +199,45 @@ public class HomePage extends BasePage{
     }
 
     /**
-     * Opens the first available product without an eco badge on the current page.
+     * Searches the current and following pages for an available product without an eco badge.
      *
      * @return ProductPage, or null when no matching product is listed
      */
     @Step("Open first available product without an eco badge")
     public ProductPage openFirstAvailableProductWithoutEcoBadge() {
+        return openProductWithoutEcoBadgeAcrossPages(Set.of());
+    }
+
+    @Step("Open first available product without an eco badge, excluding: {excludedProductNames}")
+    public ProductPage openFirstAvailableProductWithoutEcoBadge(Set<String> excludedProductNames) {
+        return openProductWithoutEcoBadgeAcrossPages(excludedProductNames);
+    }
+
+    private ProductPage openProductWithoutEcoBadgeAcrossPages(Set<String> excludedProductNames) {
+        ProductPage product = openProductOnCurrentPageWithoutEcoBadge(excludedProductNames);
+        while (product == null && !driver.findElements(nextPageButtonLocator).isEmpty() && isNextPageEnabled()) {
+            goToNextPage();
+            product = openProductOnCurrentPageWithoutEcoBadge(excludedProductNames);
+        }
+        return product;
+    }
+
+    private ProductPage openProductOnCurrentPageWithoutEcoBadge(Set<String> excludedProductNames) {
         waitForVisibility(productCards);
         for (WebElement product : productCards) {
             List<WebElement> outOfStock = product.findElements(outOfStockProduct);
             List<WebElement> ecoBadges = product.findElements(ecoBadge);
-            if (outOfStock.isEmpty() && ecoBadges.isEmpty()) {
-                click(product);
-                return new ProductPage(driver);
+            if (!outOfStock.isEmpty() || !ecoBadges.isEmpty()) {
+                continue;
             }
+
+            String productName = getText(product.findElement(productNameLocator)).trim();
+            if (excludedProductNames.contains(productName)) {
+                continue;
+            }
+
+            click(product);
+            return new ProductPage(driver);
         }
         return null;
     }

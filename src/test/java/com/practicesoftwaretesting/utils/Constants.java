@@ -28,7 +28,24 @@ public final class Constants {
     public static final String EMPTY_INVOICE_NUMBER_MESSAGE = "Invoice number should not be empty";
 
     // Test data availability messages
-    public static final String NO_NON_ECO_PRODUCT_MESSAGE = "No available product without an eco badge found on the current catalog page";
+    public static final String NO_NON_ECO_PRODUCT_MESSAGE = "No available product without an eco badge found in the catalog";
+    public static final String NOT_ENOUGH_AVAILABLE_PRODUCTS_MESSAGE =
+            "Not enough distinct available products without an eco badge in the catalog. Required %d, found %d.";
+
+    // Shopping cart
+    public static final int DIFFERENT_CART_PRODUCT_COUNT = 2;
+    public static final String INVALID_CART_PRODUCT_COUNT_MESSAGE =
+            "DIFFERENT_CART_PRODUCT_COUNT must be greater than 1. Configured value: ";
+    public static final String DUPLICATE_CART_PRODUCT_MESSAGE = "Product already selected: ";
+    public static final double CART_PRICE_TOLERANCE = 0.001;
+    public static final String CART_QUANTITY_MESSAGE = "Unexpected number of items in the cart";
+    public static final String CART_ROW_COUNT_MESSAGE = "Unexpected number of product rows in the cart";
+    public static final String CART_PRODUCT_NAMES_MESSAGE = "Unexpected set of products in the cart";
+    public static final String CART_PRODUCT_QUANTITY_MESSAGE = "Unexpected cart quantity for ";
+    public static final String CART_PRODUCT_PRICE_MESSAGE = "Unexpected unit price for ";
+    public static final String CART_LINE_PRICE_MESSAGE = "Unexpected line price for ";
+    public static final String CART_TOTAL_MESSAGE = "Unexpected cart total";
+    public static final String PRODUCT_NOT_FOUND_IN_CART_MESSAGE = "Product not found in cart: ";
 
     // User roles
     public static final String ADMIN_ROLE = "admin";
